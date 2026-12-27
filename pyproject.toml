@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "gesture-smart-home"
+version = "1.0.0"
+description = "Real-time hand gesture recognition and smart-home control system using MediaPipe and OpenCV."
+readme = "README.md"
+requires-python = ">=3.10,<3.13"
+dependencies = [
+    "numpy>=1.24.0,<2.0.0",
+    "opencv-python>=4.8.0",
+    "mediapipe>=0.10.14,<0.10.22",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+]
+
+[project.scripts]
+gesture-smart-home = "gesture_smart_home.app:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
